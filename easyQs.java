@@ -11,7 +11,7 @@ static int[] twoSum(int[] nums, int target){
   return new int[]{};
 }
 
-// #2
+// #9
 //approach-1
 
 static boolean isPalindrome(int x){
@@ -60,6 +60,42 @@ static boolean isPalindrome(int x){
         int revNum = reverse(x, 0);
         return x == revNum;
     }
+
+
+// #13
+
+static int romanToInt(String s){
+        HashMap<Character, Integer> map = new HashMap<>();
+        map.put('I',1);
+        map.put('V', 5);
+        map.put('X', 10);
+        map.put('L', 50);
+        map.put('C', 100);
+        map.put('D', 500);
+        map.put('M', 1000);
+
+        int sum = map.get(s.charAt(0));
+
+        for(int i=1; i<s.length(); i++){
+            char preCh = s.charAt(i-1);
+            char currCh = s.charAt(i);
+
+            int preVal = map.get(preCh);
+            int currVal = map.get(currCh);
+
+            if((preCh == 'I' && (currCh == 'V' || currCh == 'X')) ||
+                    (preCh == 'X' && (currCh == 'L' || currCh == 'C')) ||
+                    (preCh == 'C' && (currCh == 'D' || currCh == 'M')))
+            {
+                sum -= 2 * preVal;
+            }
+
+            sum += currVal;
+
+        }
+        return sum;
+    }
+
 
 
 
