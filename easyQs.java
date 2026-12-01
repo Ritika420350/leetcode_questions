@@ -97,5 +97,38 @@ static int romanToInt(String s){
     }
 
 
+// #14
+
+public String longestCommonPrefix(String[] strs) {
+        StringBuilder prefix = new StringBuilder(strs[0]);  //adding first element of array
+        StringBuilder temp = new StringBuilder();    //adding individual characters of string
+        
+        
+        for(int i=1; i<strs.length; i++){
+            String str = strs[i];
+
+            if(str.length() == 0){  //if string is empty
+            return "";
+            }
+            
+            temp.setLength(0);  //empty temp
+            int minLength = Math.min(str.length(), prefix.length());
+            int j = 0;
+            while(j<minLength){   // comparing element till shorter length
+                if(str.charAt(j) == prefix.charAt(j)){
+                    temp.append(str.charAt(j));
+                    j++;
+                }
+                else {
+                    break;
+                }
+            }
+            prefix.setLength(0);   //empty prefix
+            prefix.append(temp);   //add temp value to prefix
+        }
+        return prefix.toString();
+    }
+
+
 
 
