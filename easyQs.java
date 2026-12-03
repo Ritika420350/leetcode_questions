@@ -159,6 +159,48 @@ static boolean isValid(String s){
         }
         return stack.isEmpty();
     }
+
+
+// #21
+
+public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(-1);  // creating dummy node
+        ListNode list3 = dummy;            // storing dummy
+        
+        while (list1 != null && list2 != null){   // list1 and list2 are not empty
+            if(list1.val < list2.val){
+                list3.next = new ListNode(list1.val);  //add list1 value to list3
+                list3 = list3.next;                    //move list3 forward 
+                list1 = list1.next;                    //move list1 forward
+            }
+            else if(list1.val > list2.val){
+                list3.next = new ListNode(list2.val);  //add list2 value to list3
+                list3 = list3.next;
+                list2 = list2.next;                    //move list2 forward
+            }
+            else{   // if values are equal then add list1 value first then list2
+                list3.next = new ListNode(list1.val); 
+                list3 = list3.next;
+                list3.next = new ListNode(list2.val);
+                list3 = list3.next;
+
+                list1 = list1.next; 
+                list2 = list2.next;
+            }
+        }
+        
+        while (list1 != null){               // copy rest elements of list1 if left
+            list3.next = new ListNode(list1.val);
+            list3 = list3.next;
+            list1 = list1.next;
+        }
+        while (list2 != null){               // copy rest elements of list2 if left
+            list3.next = new ListNode(list2.val);
+            list3 = list3.next;
+            list2 = list2.next;
+        }
+        return dummy.next;   //return head of list3
+    }
   
 
 
