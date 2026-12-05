@@ -201,7 +201,23 @@ public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         }
         return dummy.next;   //return head of list3
     }
-  
+
+
+//#26
+
+static int removeDuplicates(int[] nums){
+        int k = 0;   //unique element
+        int i = k+1;  // for iteration
+        while(i<nums.length){
+            if(nums[k] != nums[i]){  // if not equal = unique
+                k++;                 // make space
+                nums[k] = nums[i];   // store the ith element
+            }else{           //if equal = not unique
+                i++;        // move i forward
+            }
+        }
+        return k+1;   // return length of unique elements
+    }
 
 
 
