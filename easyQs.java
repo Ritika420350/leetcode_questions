@@ -220,4 +220,26 @@ static int removeDuplicates(int[] nums){
     }
 
 
+//#27
+
+public int removeElement(int[] nums, int val) {
+        int k = -1, i = 0;  //k is element holder, i is iterator
+        while (i<nums.length) { 
+            if(nums[i] != val){    // if element is not equal to val
+                k++;               // make space
+                nums[k] = nums[i]; // store the element
+            }
+            i++;
+        }
+        return k+1;  //return number of array's all element except val
+    }
+
+
+
+
+
+
+
+
+
 
