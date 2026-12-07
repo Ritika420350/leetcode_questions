@@ -236,6 +236,17 @@ public int removeElement(int[] nums, int val) {
 
 
 
+//#28
+
+public int strStr(String haystack, String needle) {
+        return haystack.indexOf(needle);  // return first index of string(needle) in string(haystack)
+    }
+
+
+
+
+
+
 
 
 
