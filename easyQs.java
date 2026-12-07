@@ -238,6 +238,27 @@ public int removeElement(int[] nums, int val) {
 
 //#28
 
+//approach-1
+static int strStr(String hayStack, String needle) {
+        if(hayStack.length() < needle.length()) {//if haystack length is shorter there is no possibility for needle(not partly) existence
+            return -1;
+        }
+
+        for(int i=0; i<=hayStack.length()-needle.length(); i++) {  //iterate haystack till maximum starting index
+            int j = 0;
+            while (j<needle.length() && hayStack.charAt(i+j) == needle.charAt(j)) {  //if characters are equal
+                j++;                                                                 // then increase j
+            }
+            if(j == needle.length()) { // if needle exist in haystack
+                return i;
+            }
+        }
+        return -1; // if not exist
+    }
+
+
+//approach-2
+
 public int strStr(String haystack, String needle) {
         return haystack.indexOf(needle);  // return first index of string(needle) in string(haystack)
     }
