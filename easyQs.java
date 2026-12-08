@@ -1,5 +1,5 @@
 // #1
-static int[] twoSum(int[] nums, int target){
+public int[] twoSum(int[] nums, int target){
   for(int i=0; i<nums.length-1; i++){
     for(int j=i+1; j<nums.length; j++){
       int sum = nums[i] + nums[j];
@@ -14,7 +14,7 @@ static int[] twoSum(int[] nums, int target){
 // #9
 //approach-1
 
-static boolean isPalindrome(int x){
+public boolean isPalindrome(int x){
         if(x < 0){  // negative number is not palindrome
             return false;
         }
@@ -64,7 +64,7 @@ static boolean isPalindrome(int x){
 
 // #13
 
-static int romanToInt(String s){
+public int romanToInt(String s){
         HashMap<Character, Integer> map = new HashMap<>();
         map.put('I',1);
         map.put('V', 5);
@@ -132,7 +132,7 @@ public String longestCommonPrefix(String[] strs) {
 
 // #20
 
-static boolean isValid(String s){
+public boolean isValid(String s){
         Stack<Character> stack = new Stack<>();
 
         for(int i=0; i<s.length(); i++){
@@ -205,7 +205,7 @@ public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
 
 //#26
 
-static int removeDuplicates(int[] nums){
+public int removeDuplicates(int[] nums){
         int k = 0;   //unique element
         int i = k+1;  // for iteration
         while(i<nums.length){
@@ -239,7 +239,7 @@ public int removeElement(int[] nums, int val) {
 //#28
 
 //approach-1
-static int strStr(String hayStack, String needle) {
+public int strStr(String hayStack, String needle) {
         if(hayStack.length() < needle.length()) {//if haystack length is shorter there is no possibility for needle(not partly) existence
             return -1;
         }
@@ -261,6 +261,66 @@ static int strStr(String hayStack, String needle) {
 
 public int strStr(String haystack, String needle) {
         return haystack.indexOf(needle);  // return first index of string(needle) in string(haystack)
+    }
+
+
+
+//#35
+
+//approach-1 (time complexity => O(n))
+public int searchInsert(int[] nums, int target) {
+        if(target < nums[0]) {  // if target is less than array's elements
+            return 0;
+        }
+        int i = 0;
+        while (i<nums.length) {
+            if(nums[i] == target) {  //if target exist
+                return i;
+            }
+            i++;
+        }
+        int j = 1;
+        if(i == nums.length) {   // if target not exist
+            while (j<nums.length) {
+                if(nums[j-1] < target && target < nums[j]) {   //find the position where it should be
+                    return j;
+                }
+                j++;
+            }
+        }
+        return j;    // if target is grater then last element of array return last index + 1
+    }
+
+
+//approach-2
+public int searchInsert(int[] nums, int target) {  //shorter version of approach-1
+        for(int i=0; i<nums.length; i++) {
+            if(nums[i] >= target) {
+                return i;
+            }
+        }
+        return nums.length;
+    }
+
+
+
+// approach-3 (time complexity => O(logn)) -> satisfied leetcode t.c condition
+public int searchInsert(int[] nums, int target) {
+        int low = 0, high = nums.length-1;
+
+        while(low <= high) {
+            int mid = low + (high - low)/2;
+            if (nums[mid] > target) {
+                high = mid - 1;
+            }
+            else if (nums[mid] < target) {
+                low = mid + 1;
+            }
+            else {     //if nums[mid] == target
+                return mid;  
+            }
+        }
+        return low;   //if element is lesser than array's element return 0th index if greater return nums.length index
     }
 
 
