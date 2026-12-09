@@ -324,6 +324,16 @@ public int searchInsert(int[] nums, int target) {
     }
 
 
+//#58
+
+public int lengthOfLastWord(String s) {
+        String[] words = s.split(" ");   //store individual word in array form
+        int n = words.length-1;         //last index of array
+        String lastWord = words[n];    //last word of array
+        return lastWord.length();     //length of last word
+    }
+
+
 
 
 
