@@ -334,6 +334,38 @@ public int lengthOfLastWord(String s) {
     }
 
 
+//#66
+
+public int[] plusOne(int[] digits) {
+        int n = digits.length-1;   //last index of array
+        int carry = 0;
+
+        if(digits[n] == 9) {  //if last element = 9
+            digits[n] += 1;   //increase by 1
+            // addition logic (right to left)
+            for(int i=n; i>=0; i--) {
+                int num = digits[i] + carry;
+
+                int digit = num % 10;
+                carry = num / 10;
+
+                digits[i] = digit;
+            }
+            if(carry > 0) {    // if carry left
+                int[] result = new int[digits.length + 1];  //creating new array
+                result[0] = carry;
+                for(int i=0; i<digits.length; i++) {  //coping rest elements digits -> result
+                    result[i+1] = digits[i];
+                }
+                return result;
+            }
+        }else {   //if last element != 9
+            digits[n] += 1;
+        }
+        return digits;
+    }
+
+
 
 
 
