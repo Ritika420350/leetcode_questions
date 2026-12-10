@@ -1,2 +1,2 @@
 # leetcode_questions
-solving leetcode questions with different approaches.
+solving leetcode questions.
