@@ -24,3 +24,28 @@ public ListNode addTwoNumbers(ListNode l1, ListNode l2){
         }
         return dummy.next;   //return result linked list 1st node(head)
     }
+
+
+//#3
+public int lengthOfLongestSubstring(String s) {
+        HashSet<Character> window = new HashSet<>(); // for unique elements
+        int left = 0;
+        int right = 0;
+        int maxLength = 0;
+
+        while (right < s.length()){
+            char leftCh = s.charAt(left);
+            char rightCh = s.charAt(right);
+
+            if(window.add(rightCh)) {    // if ch is not in window then will add and return true, if already exist return false
+                int windowLength = right - left + 1;   // calculating window length
+                maxLength = Math.max(maxLength, windowLength);  // storing maximum value
+                right++;                                       // increase right
+            }else {                 
+                window.remove(leftCh);        // remove left character
+                left++;                      // increase left
+            }
+        }
+        return maxLength;
+    }
+
