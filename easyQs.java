@@ -366,6 +366,21 @@ public int[] plusOne(int[] digits) {
     }
 
 
+//#69
+
+public int mySqrt (int x) {
+        if(x < 2) return x;  // because x is non-negative integer if x < 2 means x == 0 or 1
+
+        long i = 1;    //if x is close to 2^31 so using int will exceed the 32-bit int limit, 
+                      //causing an integer overflow and producing negative/incorrect numbers
+
+        while(i*i <= x) { //when i will be greater than, x loop will stop
+            i++;
+        }
+        return (int)(i-1);  //casting into int and return it
+    }
+
+
 
 
 
