@@ -65,7 +65,8 @@ static boolean isPalindrome(int x){
 // #13
 
 public int romanToInt(String s){
-        HashMap<Character, Integer> map = new HashMap<>();
+        HashMap<Character, Integer> map = new HashMap<>();  //creating hashmap
+        //adding fixed values in hashmap
         map.put('I',1);
         map.put('V', 5);
         map.put('X', 10);
@@ -74,23 +75,23 @@ public int romanToInt(String s){
         map.put('D', 500);
         map.put('M', 1000);
 
-        int sum = map.get(s.charAt(0));
+        int sum = map.get(s.charAt(0));  //adding 1st char value in sum
 
-        for(int i=1; i<s.length(); i++){
-            char preCh = s.charAt(i-1);
+        for(int i=1; i<s.length(); i++){ // traverse on given string
+            char preCh = s.charAt(i-1);  
             char currCh = s.charAt(i);
 
-            int preVal = map.get(preCh);
-            int currVal = map.get(currCh);
+            int preVal = map.get(preCh);  //preCh value 
+            int currVal = map.get(currCh);  //currCh value
 
             if((preCh == 'I' && (currCh == 'V' || currCh == 'X')) ||
                     (preCh == 'X' && (currCh == 'L' || currCh == 'C')) ||
                     (preCh == 'C' && (currCh == 'D' || currCh == 'M')))
             {
-                sum -= 2 * preVal;
+                sum -= 2 * preVal;  // formula for IV = 4, IX = 9 || XL = 40, XC = 90 || CD = 400 || CM = 900
             }
 
-            sum += currVal;
+            sum += currVal; // else add direct values from hashmap
 
         }
         return sum;
