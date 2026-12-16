@@ -382,6 +382,27 @@ public int mySqrt (int x) {
     }
 
 
+//#88 t.c = O(m+n)
+
+public void merge(int[] nums1, int m, int[] nums2, int n) {  //sort form right to left
+
+        int i = m-1, j = n-1, x = nums1.length-1;
+
+        while(i>=0 && j>=0) {        //comparing element 
+            if(nums1[i] > nums2[j]) {
+                nums1[x--] = nums1[i--];
+            }else{
+                nums1[x--] = nums2[j--];
+            }
+        }
+
+        while (j>=0) {           //if nums[2] element left then copy-paste
+            nums1[x--] = nums2[j--];
+        }
+
+    }
+
+
 
 
 
